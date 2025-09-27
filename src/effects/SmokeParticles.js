@@ -104,26 +104,35 @@ export class SmokeParticles {
 	 */
 	ensureBufferCapacity(requiredCapacity) {
 		const currentCapacity = this.positions.length / 3;
-		
+
 		if (requiredCapacity > currentCapacity) {
 			const newCapacity = Math.max(requiredCapacity, currentCapacity * 2);
-			
+
 			const newPositions = new Float32Array(newCapacity * 3);
 			const newColors = new Float32Array(newCapacity * 3);
 			const newSizes = new Float32Array(newCapacity);
-			
+
 			newPositions.set(this.positions);
 			newColors.set(this.colors);
 			newSizes.set(this.sizes);
-			
+
 			this.positions = newPositions;
 			this.colors = newColors;
 			this.sizes = newSizes;
-			
-			this.geometry.setAttribute('position', new THREE.BufferAttribute(this.positions, 3));
-			this.geometry.setAttribute('color', new THREE.BufferAttribute(this.colors, 3));
-			this.geometry.setAttribute('size', new THREE.BufferAttribute(this.sizes, 1));
-			
+
+			this.geometry.setAttribute(
+				'position',
+				new THREE.BufferAttribute(this.positions, 3)
+			);
+			this.geometry.setAttribute(
+				'color',
+				new THREE.BufferAttribute(this.colors, 3)
+			);
+			this.geometry.setAttribute(
+				'size',
+				new THREE.BufferAttribute(this.sizes, 1)
+			);
+
 			console.log(`💨 Smoke buffer expanded to ${newCapacity} particles`);
 		}
 	}

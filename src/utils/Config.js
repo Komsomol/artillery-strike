@@ -4,13 +4,13 @@
  */
 
 export const SCENE = {
-	TERRAIN_SIZE: 100,
+	TERRAIN_SIZE: 1000,
 	TERRAIN_COLOR: 0x3a7d44,
-	CAMERA_HEIGHT: 40,
-	CAMERA_DISTANCE: 60,
+	CAMERA_HEIGHT: 40, // Much higher camera for large terrain
+	CAMERA_DISTANCE: 60, // Further back camera position
 	CAMERA_FOV: 75,
 	NEAR_PLANE: 0.1,
-	FAR_PLANE: 1000,
+	FAR_PLANE: 15000, // Increased to accommodate larger terrain
 };
 
 export const INDICATOR = {

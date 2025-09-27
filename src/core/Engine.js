@@ -72,18 +72,18 @@ export class Engine {
 
 		// Directional light (sun) with shadows
 		const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
-		directionalLight.position.set(50, 50, 50);
+		directionalLight.position.set(500, 500, 500); // Higher position for large terrain
 		directionalLight.castShadow = true;
 
-		// Configure shadow properties
+		// Configure shadow properties for large terrain
 		directionalLight.shadow.mapSize.width = 2048;
 		directionalLight.shadow.mapSize.height = 2048;
 		directionalLight.shadow.camera.near = 0.5;
-		directionalLight.shadow.camera.far = 500;
-		directionalLight.shadow.camera.left = -100;
-		directionalLight.shadow.camera.right = 100;
-		directionalLight.shadow.camera.top = 100;
-		directionalLight.shadow.camera.bottom = -100;
+		directionalLight.shadow.camera.far = 2000; // Much larger shadow distance
+		directionalLight.shadow.camera.left = -6000; // Expanded shadow bounds
+		directionalLight.shadow.camera.right = 6000;
+		directionalLight.shadow.camera.top = 6000;
+		directionalLight.shadow.camera.bottom = -6000;
 
 		this.scene.add(directionalLight);
 	}
