@@ -4,10 +4,10 @@
  */
 
 export const SCENE = {
-	TERRAIN_SIZE: 1000,
+	TERRAIN_SIZE: 10000,
 	TERRAIN_COLOR: 0x3a7d44,
-	CAMERA_HEIGHT: 40, // Much higher camera for large terrain
-	CAMERA_DISTANCE: 60, // Further back camera position
+	CAMERA_HEIGHT: 200, // Lower camera for closer view
+	CAMERA_DISTANCE: 300, // Closer camera position
 	CAMERA_FOV: 75,
 	NEAR_PLANE: 0.1,
 	FAR_PLANE: 15000, // Increased to accommodate larger terrain
@@ -49,7 +49,7 @@ export const DEBRIS = {
 	PARTICLE_COUNT: 150,
 	INITIAL_SPEED_MIN: 20, // Fast debris ejection
 	INITIAL_SPEED_MAX: 45, // Very high velocity
-	GRAVITY: -12, // Strong gravity for ballistic arcs
+	GRAVITY: -10, // Strong gravity for ballistic arcs
 	DRAG: 0.99, // Minimal air resistance
 	SIZE_MIN: 0.2,
 	SIZE_MAX: 0.8,
@@ -108,6 +108,36 @@ export const SHOCKWAVE = {
 	COLOR: 0xffaa44,
 	OPACITY_START: 0.8,
 	HEIGHT: 0.1, // Slightly raised ring
+};
+
+export const ARTILLERY_ROUND = {
+	TIME_TO_IMPACT: 1.0, // Very fast 1-second impact
+	PROJECTILE_SPEED: 1000, // Much faster for 1-second flight time
+	SPEED_MULTIPLIER: 1.0, // Easy speed control (adjust this to change speed)
+
+	// Trajectory from artillery position
+	ARTILLERY_DISTANCE_BEHIND: 800, // Distance behind camera where artillery is located
+	ARTILLERY_HEIGHT: 50, // Height of artillery unit
+	ARTILLERY_SPREAD: 200, // Random variation in artillery position
+	FLIGHT_HEIGHT: 500, // Fixed height above ground for round travel
+
+	// 180mm Artillery Shell appearance (larger and brighter for visibility)
+	PROJECTILE_NOSE_RADIUS: 1.5, // Larger pointed nose for visibility
+	PROJECTILE_NOSE_HEIGHT: 3, // Taller nose cone
+	PROJECTILE_BODY_RADIUS: 1.5, // Larger body for visibility
+	PROJECTILE_BODY_HEIGHT: 6, // Longer shell body
+	PROJECTILE_COLOR: 0xff4400, // Bright orange for high visibility
+
+	// Smoke trail
+	TRAIL_LENGTH: 30, // Number of trail segments
+	TRAIL_COLOR: 0xffffff, // White smoke trail
+	TRAIL_OPACITY: 1.0, // Full opacity
+	TRAIL_WIDTH: 2.0, // Wider trail
+
+	// Targeting line
+	SHOW_TARGETING_LINE: true, // Show the trajectory line
+	TARGETING_LINE_COLOR: 0x00ff00, // Bright green targeting line
+	TARGETING_LINE_OPACITY: 1.0, // Full opacity for visibility
 };
 
 export const RENDERER = {

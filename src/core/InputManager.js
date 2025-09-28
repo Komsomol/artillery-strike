@@ -29,7 +29,10 @@ export class InputManager {
 		canvas.addEventListener('mousemove', (event) =>
 			this.onMouseMove(event)
 		);
-		canvas.addEventListener('click', (event) => this.onMouseClick(event));
+		canvas.addEventListener('contextmenu', (event) => {
+			event.preventDefault(); // Prevent right-click menu
+			this.onRightClick(event);
+		});
 		canvas.addEventListener('mouseleave', () => this.onMouseLeave());
 	}
 
@@ -43,10 +46,10 @@ export class InputManager {
 	}
 
 	/**
-	 * Handle mouse click events
+	 * Handle right-click events for explosions
 	 * @param {MouseEvent} event - Mouse event
 	 */
-	onMouseClick(event) {
+	onRightClick(event) {
 		this.updateMousePosition(event);
 		const intersection = this.performRaycast();
 

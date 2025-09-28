@@ -61,7 +61,7 @@ class ArtilleryStrike {
 		this.engine.setUpdateCallback((deltaTime) => this.update(deltaTime));
 
 		console.log(
-			'🎯 DRAMATIC EXPLOSION SYSTEM READY! Click terrain for spectacular effects.'
+			'🎯 ARTILLERY STRIKE SYSTEM READY! Right-click terrain to fire, left-click to orbit camera!'
 		);
 
 		// Setup keyboard controls for wind
@@ -93,21 +93,21 @@ class ArtilleryStrike {
 	}
 
 	/**
-	 * Trigger a dramatic explosion sequence at the specified position
-	 * @param {THREE.Vector3} position - World position for explosion
+	 * Trigger an artillery strike at the specified position
+	 * @param {THREE.Vector3} position - World position for artillery target
 	 */
 	triggerExplosion(position) {
 		// Ensure position is at ground level
-		const explosionPos = position.clone();
-		explosionPos.y = 0;
+		const targetPos = position.clone();
+		targetPos.y = 0;
 
-		// Trigger complete dramatic explosion sequence
-		this.explosionController.triggerExplosion(explosionPos);
+		// Fire artillery round that will explode on impact
+		this.explosionController.triggerArtilleryStrike(targetPos);
 
 		// Log performance stats
 		const stats = this.explosionController.getPerformanceStats();
 		console.log(
-			`💥 Explosion stats: ${stats.totalParticles} total particles`
+			`� Artillery fired! Active rounds: ${stats.activeArtilleryRounds}`
 		);
 	}
 

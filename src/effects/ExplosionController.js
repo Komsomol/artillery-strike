@@ -1,12 +1,13 @@
 /**
  * ExplosionController - orchestrates the complete dramatic explosion sequence
- * Sequence: Flash → Shockwave → Fireball → Debris → Smoke (with proper timing)
+ * Sequence: Artillery Round → Impact → Flash → Shockwave → Fireball → Debris → Smoke (with proper timing)
  */
 import { FireballParticles } from './FireballParticles.js';
 import { DebrisParticles } from './DebrisParticles.js';
 import { SmokeParticles } from './SmokeParticles.js';
 import { Flash } from './Flash.js';
 import { Shockwave } from './Shockwave.js';
+import { ArtilleryRound } from './ArtilleryRound.js';
 import { SMOKE, DEBRIS } from '../utils/Config.js';
 
 export class ExplosionController {
@@ -14,6 +15,7 @@ export class ExplosionController {
 		this.engine = engine;
 
 		// Initialize all effect systems
+		this.artilleryRound = new ArtilleryRound(engine);
 		this.flash = new Flash(engine);
 		this.shockwave = new Shockwave(engine);
 		this.fireball = new FireballParticles(engine);
@@ -23,11 +25,30 @@ export class ExplosionController {
 		// Timing system for sequential effects
 		this.activeExplosions = [];
 
-		console.log('💥 ExplosionController initialized with all effects');
+		console.log(
+			'💥 ExplosionController initialized with artillery rounds and all effects'
+		);
 	}
 
 	/**
-	 * Trigger a complete dramatic explosion sequence
+	 * Fire an artillery round that will explode on impact
+	 * @param {THREE.Vector3} position - Target position for artillery strike
+	 */
+	triggerArtilleryStrike(position) {
+		console.log(
+			`🚀 ARTILLERY STRIKE called on (${position.x.toFixed(
+				2
+			)}, ${position.z.toFixed(2)})`
+		);
+
+		// Fire artillery round with explosion callback
+		this.artilleryRound.fireRound(position, (impactPosition) => {
+			this.triggerExplosion(impactPosition);
+		});
+	}
+
+	/**
+	 * Trigger a complete dramatic explosion sequence (called on artillery impact)
 	 * @param {THREE.Vector3} position - Explosion center position
 	 */
 	triggerExplosion(position) {
@@ -59,7 +80,8 @@ export class ExplosionController {
 	 * @param {number} deltaTime - Time since last frame
 	 */
 	update(deltaTime) {
-		// Update all effect systems
+		// Update all effect systems (including artillery rounds)
+		this.artilleryRound.update(deltaTime);
 		this.flash.update(deltaTime);
 		this.shockwave.update(deltaTime);
 		this.fireball.update(deltaTime);
@@ -119,6 +141,7 @@ export class ExplosionController {
 	 */
 	hasActiveEffects() {
 		return (
+			this.artilleryRound.hasActiveRounds() ||
 			this.flash.isFlashActive() ||
 			this.shockwave.isShockwaveActive() ||
 			this.fireball.isActive() ||
@@ -146,6 +169,7 @@ export class ExplosionController {
 	getPerformanceStats() {
 		return {
 			activeExplosions: this.activeExplosions.length,
+			activeArtilleryRounds: this.artilleryRound.getActiveRoundCount(),
 			totalParticles: this.getTotalParticleCount(),
 			fireballParticles: this.fireball.getParticleCount(),
 			debrisParticles: this.debris.getParticleCount(),
@@ -160,6 +184,7 @@ export class ExplosionController {
 	 */
 	clearAllEffects() {
 		this.activeExplosions = [];
+		this.artilleryRound.clearAllRounds();
 		// Note: Individual systems will clean up their own particles naturally
 		console.log('🧹 All explosion effects cleared');
 	}
